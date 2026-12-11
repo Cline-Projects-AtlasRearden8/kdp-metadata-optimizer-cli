@@ -1,0 +1,17 @@
+LICENSE
+README.md
+setup.py
+kdp_metadata_optimizer/__init__.py
+kdp_metadata_optimizer/cli.py
+kdp_metadata_optimizer/optimizer.py
+kdp_metadata_optimizer/reporter.py
+kdp_metadata_optimizer/validator.py
+kdp_metadata_optimizer.egg-info/PKG-INFO
+kdp_metadata_optimizer.egg-info/SOURCES.txt
+kdp_metadata_optimizer.egg-info/dependency_links.txt
+kdp_metadata_optimizer.egg-info/entry_points.txt
+kdp_metadata_optimizer.egg-info/top_level.txt
+tests/__init__.py
+tests/test_optimizer.py
+tests/test_reporter.py
+tests/test_validator.py
