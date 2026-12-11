@@ -21,7 +21,10 @@ They cope by manually checking Amazon's spaced-out territory reports, guessing a
 
 ## Why this wins
 
-Territory-aware scenario comparisons show exactly how a keyword/category/description change would impact each territory separately, exportable reports in CSV/JSON format for author review, description length & formatting validation specific to KDP's rendering, and it's built specifically for KDP's ecosystem not generic Amazon SEO.
+- **Territory-aware scenario comparisons** show exactly how a keyword/category/description change would impact each territory separately, with performance weights for US, UK, DE, JP, CA, FR, IT, ES, IN, AU
+- **Exportable reports** in CSV/JSON format for author review, containing territory-specific scores and improvement percentages
+- **Description length & formatting validation** specific to KDP's rendering (10-4000 words, no Windows line breaks, balanced bold/italic markers)
+- **Built specifically for KDP's ecosystem** not generic Amazon SEO
 
 ---
 
@@ -34,10 +37,18 @@ Territory-aware scenario comparisons show exactly how a keyword/category/descrip
 pip install -e .
 
 # Validate a book's metadata
-kdp-optimize validate --title "The Massive AI Manual" --keywords "AI, artificial intelligence, machine learning" --categories "Computers & Technology, Science Fiction" --description "A comprehensive guide to AI tools and agents"
+kdp-optimize validate --title "The Massive AI Manual" \
+  --keywords "AI, artificial intelligence, machine learning" \
+  --categories "Computers & Technology, Science Fiction" \
+  --description "This is a comprehensive guide to AI tools and agents for beginners looking to understand artificial intelligence step by step."
 
 # Compare territory scenarios
-kdp-optimize compare --title "The Massive AI Manual" --territories "US,UK,DE,JP" --current-keywords "AI, artificial intelligence" --proposed-keywords "AI, artificial intelligence, machine learning, local LLM"
+kdp-optimize compare --current-keywords "AI, artificial intelligence" \
+  --proposed-keywords "AI, artificial intelligence, machine learning" \
+  --current-categories "Books > Science Fiction" \
+  --proposed-categories "Books > Science Fiction" \
+  --current-desc-words 150 --proposed-desc-words 200 \
+  --territories US UK DE JP
 
 # Export a report
 kdp-optimize report --input report.json --output formatted_report.csv

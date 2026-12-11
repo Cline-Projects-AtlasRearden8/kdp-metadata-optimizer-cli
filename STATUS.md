@@ -2,7 +2,7 @@
 
 ## What was built
 
-A Python CLI tool for validating and optimizing KDP (Kindle Direct Publishing) book metadata with territory-aware scenario comparisons and exportable reports.
+A Python CLI tool for validating and optimizing KDP (Kindle Direct Publishing) book metadata with territory-aware scenario comparisons and exportable reports. Built for indie authors who cope with Amazon's confusing reports and territory limits.
 
 ### Components created
 
@@ -28,7 +28,7 @@ A Python CLI tool for validating and optimizing KDP (Kindle Direct Publishing) b
 - **Category validation**: Max 2 levels deep (e.g., "Books > Science Fiction")
 - **Description validation**: 10-4000 words, no Windows line breaks, balanced bold/italic markers
 - **Territory-aware comparisons**: Performance weights for US, UK, DE, JP, CA, FR, IT, ES, IN, AU
-- **Scenario comparison**: Side-by-side current vs proposed metadata comparison across territories
+- **Scenario comparison**: Side-by-side current vs proposed metadata comparison across territories with improvement percentages
 - **Exportable reports**: CSV and JSON formats with territory-specific scores and improvements
 
 ### How to run it
@@ -60,11 +60,12 @@ kdp-optimize report --input report.json --output formatted_report.csv
 - **24/24 pytest tests pass** offline
 - **CLI commands validated**:
   - `kdp-optimize validate` - correctly validates metadata and reports overall validity
-  - `kdp-optimize compare` - compares current vs proposed scenarios across territories with improvement percentages
+  - `kdp-optimize compare` - compares current vs proposed scenarios across territories (US, UK, DE, JP) with improvement percentages
   - `kdp-optimize report` - exports to CSV and JSON formats
 - **No external dependencies** beyond Python standard library
 - **MIT LICENSE** with correct copyright line: Copyright (c) 2026 Asdale Dynamics, LLC
 - **Asdale Dynamics, LLC** credited in README
+- **CLI tested**: validate, compare, and report subcommands all functional
 
 ### Known gaps
 
